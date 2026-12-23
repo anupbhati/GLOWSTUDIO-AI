@@ -1,0 +1,6 @@
+# Python 3.11, native arm64 on Apple Silicon.
+streamlit==1.42.2
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+Pillow>=10.4,<12
