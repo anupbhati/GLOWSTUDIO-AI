@@ -176,7 +176,7 @@ elif S.nav=="Style studio":
                 resolution=st.select_slider("Resolution",options=[384,512],value=512,help="384 uses less memory; 512 is the model's native resolution.")
                 steps=st.slider("Diffusion steps",10,40,24,2)
                 strength=st.slider("Change intensity",.55,1.0,.94,.01,help="Higher settings make larger changes.")
-                device=st.selectbox("Compute device",["auto","mps","cpu","cuda"],format_func=lambda d:{"auto":"Auto (recommended)","mps":"Apple Silicon GPU","cpu":"CPU (slow)","cuda":"NVIDIA GPU"}[d])
+                device=st.selectbox("Compute device",["cloudflare","auto","mps","cpu","cuda"],format_func=lambda d:{"cloudflare":"Cloudflare AI (Cloud)","auto":"Auto (local)","mps":"Apple Silicon GPU","cpu":"CPU (slow)","cuda":"NVIDIA GPU"}[d])
                 if f"seed_{S.photo_id}" not in S: S[f"seed_{S.photo_id}"]=42
                 st.number_input("Reproducible seed",min_value=0,max_value=2**31-1,step=1,key=f"seed_{S.photo_id}")
                 st.button("Randomize seed",on_click=randomize_seed,args=(f"seed_{S.photo_id}",))

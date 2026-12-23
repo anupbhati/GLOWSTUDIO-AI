@@ -58,6 +58,14 @@ def generate(original, mask, prompt, *, seed=42, steps=24, strength=.94, resolut
         raise ValueError("Invalid generation settings.")
     if not mask.getbbox():
         raise ValueError("The selected edit mask is empty.")
+    if device == "cloudflare":
+        from .cloud_generator import generate_cloud
+        return generate_cloud(
+            original, mask, prompt,
+            seed=seed,
+            resolution=resolution,
+            progress=progress
+        )
     import torch
     crop_box=context_box(mask)
     crop=original.crop(crop_box)
