@@ -40,7 +40,7 @@ def load_pipeline(device="auto"):
         if torch.backends.mps.is_available(): torch.mps.empty_cache()
         if torch.cuda.is_available(): torch.cuda.empty_cache()
     kwargs={"torch_dtype":torch.float32 if actual=="cpu" else torch.float16,"use_safetensors":True}
-    if actual!="cpu": kwargs["variant"]="fp16"
+    kwargs["variant"]="fp16"
     pipe=StableDiffusionInpaintPipeline.from_pretrained(MODEL_ID,**kwargs)
     pipe=pipe.to(actual)
     if actual=="mps":
